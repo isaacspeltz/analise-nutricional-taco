@@ -1,12 +1,13 @@
 # Análise nutricional com a Tabela TACO
 
-Projeto em Python e Pandas com os dados da TACO (4ª edição, NEPA/Unicamp): 597 alimentos em 15 categorias.
+Projeto em Python com Pandas e scikit-learn usando os dados da TACO (4ª edição, NEPA/Unicamp): 597 alimentos em 15 categorias.
 
 ## Como rodar
-1. `pip install pandas openpyxl matplotlib`
+1. `pip install pandas openpyxl matplotlib scikit-learn`
 2. Coloque `Taco-4a-Edicao.xlsx` na pasta
 3. `python limpeza_taco.py`
 4. `python analise_taco.py`
+5. `python prever_calorias.py` (pede os nutrientes de um alimento no terminal)
 
 ## Limpeza
 - `Tr` (traços) virou 0
@@ -35,19 +36,9 @@ Projeto em Python e Pandas com os dados da TACO (4ª edição, NEPA/Unicamp): 59
 ### Vitamina C
 - Entre as frutas, a acerola crua lidera (cerca de 941 mg por 100 g), bem à frente do caju (219 mg).
 
-## Gráficos
-
-![Proteína por categoria](proteina_por_categoria.png)
-![Fibra por categoria](fibra_por_categoria.png)
-![Alimentos com mais sódio](top_sodio.png)
-
-## Limitações
-Médias simples, sem considerar porções. Há muitos valores ausentes em fibra e vitamina C.
-
 ## Previsão de calorias
 
-Estimativa da energia (kcal por 100 g) a partir de proteína, lipídeos,
-carboidrato e fibra, com o script `prever_calorias.py`.
+Estimativa da energia (kcal por 100 g) a partir de proteína, lipídeos, carboidrato e fibra, com o script `prever_calorias.py`.
 
 | Método             | MAE (kcal) |
 |--------------------|-----------:|
@@ -56,16 +47,18 @@ carboidrato e fibra, com o script `prever_calorias.py`.
 | Árvore de decisão  |       18,0 |
 | Random Forest      |       17,0 |
 
-A fórmula 4-4-9 teve o menor erro, pois a energia é calculada quase
-diretamente a partir dos macronutrientes.
+A fórmula 4-4-9 teve o menor erro, pois a energia é calculada quase diretamente a partir dos macronutrientes.
 
 ### Teste com rótulos
 
-- Pasta de amendoim (604 kcal no rótulo): fórmula 608 kcal,
-  Random Forest 527 kcal.
+Nos modelos, o carboidrato informado foi o do rótulo somado à fibra, como na TACO. Na fórmula, foi usado o carboidrato do rótulo.
+
+- Pasta de amendoim (604 kcal no rótulo): fórmula 608 kcal, Random Forest 527 kcal.
 - Snickers (483 kcal no rótulo): Random Forest 447 kcal.
 
-### Limitações
-
-- Os erros vêm de uma única divisão entre treino e validação.
-- A base é pequena e pode ter poucos alimentos parecidos com os testados.
+## Limitações
+- Médias simples, sem considerar porções.
+- Há muitos valores ausentes em fibra e vitamina C.
+- Os erros dos modelos vêm de uma única divisão entre treino e validação.
+- A base é pequena para treinar os modelos.
+- Dois rótulos são poucos para avaliar o modelo.
