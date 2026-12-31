@@ -43,3 +43,29 @@ Projeto em Python e Pandas com os dados da TACO (4ª edição, NEPA/Unicamp): 59
 
 ## Limitações
 Médias simples, sem considerar porções. Há muitos valores ausentes em fibra e vitamina C.
+
+## Previsão de calorias
+
+Estimativa da energia (kcal por 100 g) a partir de proteína, lipídeos,
+carboidrato e fibra, com o script `prever_calorias.py`.
+
+| Método             | MAE (kcal) |
+|--------------------|-----------:|
+| Média (referência) |      143,1 |
+| Fórmula 4-4-9      |        9,8 |
+| Árvore de decisão  |       18,0 |
+| Random Forest      |       17,0 |
+
+A fórmula 4-4-9 teve o menor erro, pois a energia é calculada quase
+diretamente a partir dos macronutrientes.
+
+### Teste com rótulos
+
+- Pasta de amendoim (604 kcal no rótulo): fórmula 608 kcal,
+  Random Forest 527 kcal.
+- Snickers (483 kcal no rótulo): Random Forest 447 kcal.
+
+### Limitações
+
+- Os erros vêm de uma única divisão entre treino e validação.
+- A base é pequena e pode ter poucos alimentos parecidos com os testados.
